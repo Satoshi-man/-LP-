@@ -280,6 +280,7 @@
   <button class="jump-btn" data-target="section-inflow">流入部分</button>
   <button class="jump-btn" data-target="section-reservation">予約部分</button>
   <button class="jump-btn" data-target="section-acceptance">受任部分</button>
+  <button class="jump-btn" data-target="section-trend">推移</button>
 </nav>
 
 <main>
@@ -289,17 +290,6 @@
     <h2>リード合計サマリー</h2>
     <p class="card-sub">リード経由（アシロ＋セルフ＋オーガニック）合計の実績。</p>
     <div class="kpi-row" id="kpi-row"></div>
-  </section>
-
-  <section class="card">
-    <h2>総流入件数・対応可能新規数の推移（経路別・全期間）</h2>
-    <p class="card-sub">対象月の選択に関わらず、2026年4月〜11月の確定実績に12月（着地予測）を加えた期間を固定で表示します。</p>
-    <div class="sub-head" style="margin-top:0;">総流入件数 推移</div>
-    <div id="trend-legend-inflow"></div>
-    <div id="trend-chart-inflow"></div>
-    <div class="sub-head">対応可能新規数 推移</div>
-    <div id="trend-legend-new"></div>
-    <div id="trend-chart-new"></div>
   </section>
 
   <section class="card" id="section-inflow">
@@ -329,6 +319,29 @@
     <div id="symptom-rate-breakdown"></div>
     <button class="table-toggle" id="table-toggle">＋ 詳細クロス集計を表示（流入・新規・予約・症状別・広告費対効果）</button>
     <div id="tables" hidden></div>
+  </section>
+
+  <section class="card" id="section-trend">
+    <h2>各指標の推移（経路別・全期間）</h2>
+    <p class="card-sub">対象月・経路の選択に関わらず、2026年4月〜11月の確定実績に12月（着地予測）を加えた期間を固定で表示します。</p>
+    <div class="sub-head" style="margin-top:0;">総流入件数 推移</div>
+    <div id="trend-legend-inflow"></div>
+    <div id="trend-chart-inflow"></div>
+    <div class="sub-head">対応可能新規数 推移</div>
+    <div id="trend-legend-new"></div>
+    <div id="trend-chart-new"></div>
+    <div class="sub-head">架電数 推移</div>
+    <div id="trend-legend-calls"></div>
+    <div id="trend-chart-calls"></div>
+    <div class="sub-head">通話数 推移</div>
+    <div id="trend-legend-talks"></div>
+    <div id="trend-chart-talks"></div>
+    <div class="sub-head">予約数 推移</div>
+    <div id="trend-legend-reservation"></div>
+    <div id="trend-chart-reservation"></div>
+    <div class="sub-head">受任数 推移</div>
+    <div id="trend-legend-items"></div>
+    <div id="trend-chart-items"></div>
   </section>
 
 </main>
@@ -1027,6 +1040,10 @@ function renderTrendChart(chartElId, legendElId, metricFn) {
 function renderTrendCharts() {
   renderTrendChart('trend-chart-inflow', 'trend-legend-inflow', (m, ch) => m.inflow.total[ch]);
   renderTrendChart('trend-chart-new', 'trend-legend-new', (m, ch) => m.newCount.total[ch]);
+  renderTrendChart('trend-chart-calls', 'trend-legend-calls', (m, ch) => m.calls[ch]);
+  renderTrendChart('trend-chart-talks', 'trend-legend-talks', (m, ch) => m.talks[ch]);
+  renderTrendChart('trend-chart-reservation', 'trend-legend-reservation', (m, ch) => m.reservation.total[ch]);
+  renderTrendChart('trend-chart-items', 'trend-legend-items', (m, ch) => entityTotal(m, ch));
 }
 
 function renderAll() {
